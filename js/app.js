@@ -6,6 +6,9 @@ let expression = "";
 let lastResult = 0;
 let mode = "basic";
 let angleMode = "DEG";
+let memoryValue = 0;
+let memoryHasValue = false;
+let answerValue = 0;
 let toastTimer;
 let installPrompt = null;
 
@@ -135,10 +138,33 @@ function format(value) {
   return Object.is(rounded,-0) ? "0" : rounded.toLocaleString("en-US",{maximumFractionDigits:10,useGrouping:true});
 }
 function refresh() {
+  const angleButton = $("angleBtn");
+  if (angleButton) angleButton.textContent = angleMode;
   expressionEl.textContent = expression || "0";
   if (!expression) { resultEl.textContent="0"; messageEl.textContent=""; return; }
   try { resultEl.textContent = format(evaluate(expression)); messageEl.textContent=""; }
   catch(err) { resultEl.textContent="…"; messageEl.textContent = err.message; }
+}
+function currentValue() {
+  if (!expression.trim()) return answerValue;
+  return evaluate(expression);
+}
+function memoryAction(action) {
+  try {
+    if (action === "memory-clear") {
+      memoryValue = 0; memoryHasValue = false; showToast("Memory cleared");
+    } else if (action === "memory-recall") {
+      if (!memoryHasValue) { showToast("Memory is empty"); return; }
+      insert(String(memoryValue));
+    } else if (action === "memory-add" || action === "memory-subtract") {
+      const value = currentValue();
+      memoryValue += action === "memory-add" ? value : -value;
+      memoryHasValue = true;
+      showToast(action === "memory-add" ? "Added to memory" : "Subtracted from memory");
+    } else if (action === "answer") {
+      insert(String(answerValue));
+    }
+  } catch (err) { showToast(err.message); }
 }
 function insert(value) {
   if (expression==="0" && /^[0-9.]$/.test(value)) expression="";
@@ -166,6 +192,7 @@ async function calculate() {
   try {
     const expr=expression, value=evaluate(expr);
     lastResult=value;
+    answerValue=value;
     await saveCalculation(expr, value);
     expression=String(Number.parseFloat(value.toPrecision(12)));
     refresh();
@@ -206,7 +233,12 @@ function setMode(next) {
   document.querySelectorAll(".mode-btn").forEach(btn=>{const active=btn.dataset.mode===next;btn.classList.toggle("active",active);btn.setAttribute("aria-pressed",String(active));});
 }
 document.querySelectorAll("[data-insert]").forEach(btn=>btn.addEventListener("click",()=>insert(btn.dataset.insert)));
-document.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("click",()=>{switch(btn.dataset.action){case"clear":clear();break;case"delete":removeLast();break;case"sign":toggleSign();break;case"equals":calculate();break;}}));
+document.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("click",()=>{
+  const action=btn.dataset.action;
+  if(action.startsWith("memory-") || action==="answer"){memoryAction(action);return;}
+  switch(action){case"clear":clear();break;case"delete":removeLast();break;case"sign":toggleSign();break;case"equals":calculate();break;}
+}));
+$("angleBtn").addEventListener("click",()=>{angleMode=angleMode==="DEG"?"RAD":"DEG";refresh();showToast("Angle mode: "+angleMode);});
 document.querySelectorAll(".mode-btn").forEach(btn=>btn.addEventListener("click",()=>setMode(btn.dataset.mode)));
 $("themeBtn").addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
 $("historyBtn").addEventListener("click",openHistory);
