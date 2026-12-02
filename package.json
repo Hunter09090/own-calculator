@@ -1,0 +1,17 @@
+{
+  "name": "own-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Own Calculator - offline-first calculator app",
+  "scripts": {
+    "build:web": "node -e \"const fs=require('fs');fs.rmSync('www',{recursive:true,force:true});fs.mkdirSync('www',{recursive:true});for(const f of ['index.html','manifest.webmanifest','service-worker.js'])fs.copyFileSync(f,'www/'+f);for(const d of ['css','js','icons'])fs.cpSync(d,'www/'+d,{recursive:true});\"",
+    "android:sync": "npm run build:web && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "latest",
+    "@capacitor/core": "latest"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "latest"
+  }
+}
