@@ -1,0 +1,6 @@
+{
+  "appId": "com.owncalculator.app",
+  "appName": "Own Calculator",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
