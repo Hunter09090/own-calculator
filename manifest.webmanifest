@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Own Calculator",
+  "short_name": "Own Calc",
+  "description": "A private, offline-ready calculator with scientific functions and local history.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1020",
+  "theme_color": "#101522",
+  "icons": [
+    { "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
