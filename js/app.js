@@ -203,18 +203,23 @@ async function renderHistory() {
   const list=$("historyList");
   try {
     const items=(await dbAction("get")).sort((a,b)=>b.createdAt-a.createdAt);
-    $("historyCount").textContent=items.length+" calculation"+(items.length===1?"":"s");
-    if(!items.length){list.innerHTML='<div class="empty-history">Your calculations will appear here.</div>';return;}
+    const query=($("historySearch")?.value||"").trim().toLowerCase();
+    const favorites=new Set(JSON.parse(localStorage.getItem("own-calculator-favorites")||"[]").map(String));
+    const filtered=items.filter(item=>String(item.expression).toLowerCase().includes(query)||String(item.result).includes(query));
+    $("historyCount").textContent=filtered.length+" / "+items.length+" calculations";
+    if(!filtered.length){list.innerHTML='<div class="empty-history">No matching calculations.</div>';return;}
     list.replaceChildren();
-    for(const item of items) {
+    for(const item of filtered) {
       const card=document.createElement("article"); card.className="history-item";
       const exp=document.createElement("div"); exp.className="history-expression"; exp.textContent=item.expression;
       const res=document.createElement("div"); res.className="history-result";
       const value=document.createElement("span"); value.textContent=format(item.result);
       const actions=document.createElement("div"); actions.className="history-actions";
       const use=document.createElement("button"); use.textContent="Use"; use.addEventListener("click",()=>{expression=item.expression;refresh();closeHistory();});
+      const fav=document.createElement("button"); fav.textContent=favorites.has(String(item.id))?"★":"☆"; fav.setAttribute("aria-label","Toggle favorite");
+      fav.addEventListener("click",()=>{if(favorites.has(String(item.id)))favorites.delete(String(item.id));else favorites.add(String(item.id));localStorage.setItem("own-calculator-favorites",JSON.stringify([...favorites]));renderHistory();});
       const del=document.createElement("button"); del.textContent="Delete"; del.addEventListener("click",async()=>{await dbAction("delete",item.id);renderHistory();});
-      actions.append(use,del); res.append(value,actions);
+      actions.append(use,fav,del); res.append(value,actions);
       const meta=document.createElement("div"); meta.className="history-meta"; meta.textContent=new Date(item.createdAt).toLocaleString();
       card.append(exp,res,meta); list.append(card);
     }
@@ -245,6 +250,16 @@ $("historyBtn").addEventListener("click",openHistory);
 $("closeHistory").addEventListener("click",closeHistory);
 $("drawerBackdrop").addEventListener("click",closeHistory);
 $("clearHistory").addEventListener("click",async()=>{if(confirm("Delete all saved calculations?")){await dbAction("clear");renderHistory();showToast("History cleared");}});
+$("historySearch").addEventListener("input",renderHistory);
+$("exportHistory").addEventListener("click",async()=>{
+  try{
+    const items=(await dbAction("get")).sort((a,b)=>a.createdAt-b.createdAt);
+    const blob=new Blob([JSON.stringify(items,null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob),link=document.createElement("a");
+    link.href=url;link.download="own-calculator-history.json";link.click();URL.revokeObjectURL(url);
+    showToast("History exported");
+  }catch(err){showToast("Could not export history");}
+});
 $("copyBtn").addEventListener("click",async()=>{try{const value=expression?format(evaluate(expression)):"0";await navigator.clipboard.writeText(value);showToast("Result copied");}catch{showToast("Clipboard access is not available");}});
 document.addEventListener("keydown",e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;
