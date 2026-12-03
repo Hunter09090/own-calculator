@@ -36,6 +36,36 @@ const tools = [
     {id:"start",label:["Start date","শুরুর তারিখ"],type:"date"},
     {id:"end",label:["End date","শেষ তারিখ"],type:"date"}
   ],calc:v=>{const a=new Date(v.start+"T00:00:00"),b=new Date(v.end+"T00:00:00");if(!v.start||!v.end||Number.isNaN(a.getTime())||Number.isNaN(b.getTime()))throw Error(language==="bn"?"দুটি তারিখই নির্বাচন করুন":"Select both dates");const days=Math.round(Math.abs(b-a)/86400000);return [language==="bn"?days+" দিন":days+" days",language==="bn"?"দুই তারিখের ব্যবধান":"Difference between the selected dates"];}}
+  ,{id:"temperature",icon:"℃",title:["Temperature Converter","তাপমাত্রা রূপান্তর"],desc:["Convert Celsius, Fahrenheit and Kelvin","সেলসিয়াস, ফারেনহাইট ও কেলভিন"],fields:[
+    {id:"value",label:["Temperature","তাপমাত্রা"],type:"number",step:"any",placeholder:"25"},
+    {id:"from",label:["From","যে একক থেকে"],type:"select",options:[["c","Celsius (°C)"],["f","Fahrenheit (°F)"],["k","Kelvin (K)"]]},
+    {id:"to",label:["To","যে এককে"],type:"select",options:[["c","Celsius (°C)"],["f","Fahrenheit (°F)"],["k","Kelvin (K)"]]}
+  ],calc:v=>{const n=Number(v.value);if(!Number.isFinite(n))throw Error("Enter a valid temperature");const c=v.from==="c"?n:v.from==="f"?(n-32)*5/9:n-273.15;if(c< -273.15)throw Error("Temperature cannot be below absolute zero");const out=v.to==="c"?c:v.to==="f"?c*9/5+32:c+273.15;return [money(out)+" °"+(v.to==="k"?"K":v.to.toUpperCase()),"Converted temperature"];}},
+  {id:"weight",icon:"⚖",title:["Weight Converter","ওজন রূপান্তর"],desc:["Convert kg, gram, pound and ounce","কেজি, গ্রাম, পাউন্ড ও আউন্স"],fields:[
+    {id:"value",label:["Value","পরিমাণ"],type:"number",step:"any",placeholder:"1"},
+    {id:"from",label:["From","যে একক থেকে"],type:"select",options:[["kg","Kilogram (kg)"],["g","Gram (g)"],["mg","Milligram (mg)"],["lb","Pound (lb)"],["oz","Ounce (oz)"]]},
+    {id:"to",label:["To","যে এককে"],type:"select",options:[["kg","Kilogram (kg)"],["g","Gram (g)"],["mg","Milligram (mg)"],["lb","Pound (lb)"],["oz","Ounce (oz)"]]}
+  ],calc:v=>{const f={kg:1,g:.001,mg:.000001,lb:.45359237,oz:.028349523125};const out=Number(v.value)*f[v.from]/f[v.to];if(!Number.isFinite(out))throw Error("Enter a valid value");return [money(out)+" "+v.to,"Converted weight"];}},
+  {id:"area",icon:"▱",title:["Area Converter","ক্ষেত্রফল রূপান্তর"],desc:["Convert m², km², hectare and ft²","বর্গমিটার, একর, হেক্টর ও বর্গফুট"],fields:[
+    {id:"value",label:["Value","পরিমাণ"],type:"number",step:"any",placeholder:"100"},
+    {id:"from",label:["From","যে একক থেকে"],type:"select",options:[["m2","Square metre (m²)"],["km2","Square kilometre (km²)"],["ha","Hectare (ha)"],["acre","Acre"],["ft2","Square foot (ft²)"]]},
+    {id:"to",label:["To","যে এককে"],type:"select",options:[["m2","Square metre (m²)"],["km2","Square kilometre (km²)"],["ha","Hectare (ha)"],["acre","Acre"],["ft2","Square foot (ft²)"]]}
+  ],calc:v=>{const f={m2:1,km2:1e6,ha:1e4,acre:4046.8564224,ft2:.09290304};const out=Number(v.value)*f[v.from]/f[v.to];if(!Number.isFinite(out))throw Error("Enter a valid value");return [money(out)+" "+v.to,"Converted area"];}},
+  {id:"volume",icon:"◒",title:["Volume Converter","আয়তন রূপান্তর"],desc:["Convert litre, millilitre and gallon","লিটার, মিলিলিটার ও গ্যালন"],fields:[
+    {id:"value",label:["Value","পরিমাণ"],type:"number",step:"any",placeholder:"1"},
+    {id:"from",label:["From","যে একক থেকে"],type:"select",options:[["l","Litre (L)"],["ml","Millilitre (mL)"],["m3","Cubic metre (m³)"],["gal","US gallon (gal)"]]},
+    {id:"to",label:["To","যে এককে"],type:"select",options:[["l","Litre (L)"],["ml","Millilitre (mL)"],["m3","Cubic metre (m³)"],["gal","US gallon (gal)"]]}
+  ],calc:v=>{const f={l:1,ml:.001,m3:1000,gal:3.785411784};const out=Number(v.value)*f[v.from]/f[v.to];if(!Number.isFinite(out))throw Error("Enter a valid value");return [money(out)+" "+v.to,"Converted volume"];}},
+  {id:"programmer",icon:"01",title:["Programmer Calculator","প্রোগ্রামার ক্যালকুলেটর"],desc:["Convert integer values between bases","বাইনারি, অক্টাল, দশমিক ও হেক্স"],fields:[
+    {id:"value",label:["Integer value","পূর্ণসংখ্যা"],type:"text",placeholder:"e.g. 255"},
+    {id:"base",label:["Input base","ইনপুট সংখ্যা পদ্ধতি"],type:"select",options:[["10","Decimal"],["2","Binary"],["8","Octal"],["16","Hexadecimal"]]}
+  ],calc:v=>{const base=Number(v.base),n=parseInt(v.value,base);if(!v.value.trim()||!Number.isSafeInteger(n)||n<0||n.toString(base)!==v.value.trim().toLowerCase().replace(/^0+(?=.)/,""))throw Error("Enter a valid non-negative integer for the selected base");return ["DEC "+n.toString(10).toUpperCase(),"BIN "+n.toString(2)+"  |  OCT "+n.toString(8)+"  |  HEX "+n.toString(16).toUpperCase()];}},
+  {id:"tip",icon:"÷",title:["Tip & Split Bill","টিপ ও বিল ভাগ"],desc:["Calculate tip and per-person share","টিপসহ বিল ভাগ করে হিসাব"],fields:[
+    {id:"bill",label:["Bill amount (৳)","বিলের পরিমাণ (৳)"],type:"number",min:"0",step:"any",placeholder:"1500"},
+    {id:"tip",label:["Tip (%)","টিপ (%)"],type:"number",min:"0",step:"0.1",placeholder:"10"},
+    {id:"people",label:["Number of people","মানুষের সংখ্যা"],type:"number",min:"1",step:"1",placeholder:"3"}
+  ],calc:v=>{const bill=nonnegative(v.bill),tip=nonnegative(v.tip),people=Math.floor(positive(v.people));const gratuity=bill*tip/100,total=bill+gratuity;return ["৳ "+money(total/people)+" / "+(language==="bn"?"জন":"person"),(language==="bn"?"টিপ: ":"Tip: ")+"৳ "+money(gratuity)+" · "+(language==="bn"?"মোট বিল: ":"Total: ")+"৳ "+money(total)];}}
+
 ];
 
 function positive(value){const n=Number(value);if(!Number.isFinite(n)||n<=0)throw Error(language==="bn"?"শূন্যের চেয়ে বড় সংখ্যা দিন":"Enter a number greater than zero");return n;}
@@ -51,7 +81,7 @@ function renderGrid(){
   });
   $("suiteTitle").innerHTML=language==="bn"?"সব ক্যালকুলেটর <span>All Calculators</span>":"All Calculators <span>সব ক্যালকুলেটর</span>";
   $("suiteIntro").textContent=language==="bn"?"দৈনন্দিন প্রয়োজনীয় হিসাব—একটি ব্যক্তিগত অ্যাপেই।":"Useful everyday tools, in one private workspace.";
-  $("suite-count")?.remove();
+  $("suiteCount").textContent=String(tools.length).padStart(2,"0")+" TOOLS";
 }
 function translateShell(){
   const bn=language==="bn";document.documentElement.lang=bn?"bn":"en";
