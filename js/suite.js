@@ -40,7 +40,7 @@ const tools = [
     {id:"value",label:["Temperature","তাপমাত্রা"],type:"number",step:"any",placeholder:"25"},
     {id:"from",label:["From","যে একক থেকে"],type:"select",options:[["c","Celsius (°C)"],["f","Fahrenheit (°F)"],["k","Kelvin (K)"]]},
     {id:"to",label:["To","যে এককে"],type:"select",options:[["c","Celsius (°C)"],["f","Fahrenheit (°F)"],["k","Kelvin (K)"]]}
-  ],calc:v=>{const n=Number(v.value);if(!Number.isFinite(n))throw Error("Enter a valid temperature");const c=v.from==="c"?n:v.from==="f"?(n-32)*5/9:n-273.15;if(c< -273.15)throw Error("Temperature cannot be below absolute zero");const out=v.to==="c"?c:v.to==="f"?c*9/5+32:c+273.15;return [money(out)+" °"+(v.to==="k"?"K":v.to.toUpperCase()),"Converted temperature"];}},
+  ],calc:v=>{const n=Number(v.value);if(!Number.isFinite(n))throw Error("Enter a valid temperature");const c=v.from==="c"?n:v.from==="f"?(n-32)*5/9:n-273.15;if(c< -273.15)throw Error("Temperature cannot be below absolute zero");const out=v.to==="c"?c:v.to==="f"?c*9/5+32:c+273.15;return [money(out)+(v.to==="k"?" K":" °"+v.to.toUpperCase()),"Converted temperature"];}},
   {id:"weight",icon:"⚖",title:["Weight Converter","ওজন রূপান্তর"],desc:["Convert kg, gram, pound and ounce","কেজি, গ্রাম, পাউন্ড ও আউন্স"],fields:[
     {id:"value",label:["Value","পরিমাণ"],type:"number",step:"any",placeholder:"1"},
     {id:"from",label:["From","যে একক থেকে"],type:"select",options:[["kg","Kilogram (kg)"],["g","Gram (g)"],["mg","Milligram (mg)"],["lb","Pound (lb)"],["oz","Ounce (oz)"]]},
