@@ -45,3 +45,58 @@
 .tool-result strong{font-size:17px;overflow-wrap:anywhere}
 .tool-result small{font-size:10px;color:var(--muted);line-height:1.5}
 @media(max-width:380px){.suite-heading h2{font-size:19px}.tool-grid{gap:8px}.tool-card{padding:12px;min-height:104px}.tool-modal{padding:16px}}
+
+
+/* Compact mobile viewport: keep the complete keypad visible without scrolling */
+@media (max-width: 600px) and (max-height: 900px) {
+  .app-shell{width:calc(100% - 18px);padding:7px 0 10px;min-height:100svh}
+  .topbar{margin-bottom:8px;min-height:40px}
+  .brand{gap:8px}.brand-mark{width:34px;height:34px;border-radius:11px;font-size:22px}
+  .brand strong{font-size:13px}.brand small{font-size:9px}
+  .top-actions{gap:5px}.icon-btn{width:34px;height:34px;border-radius:10px;font-size:17px}
+  .lang-btn{min-width:39px;padding:0 6px;font-size:9px}
+  .calculator-card{padding:10px;border-radius:21px}
+  .mode-row{margin-bottom:8px}
+  .mode-btn{padding:6px 10px;font-size:10px}
+  .offline-status{font-size:8px}.mode-tools{gap:6px}
+  .angle-btn{padding:6px 8px;font-size:9px}
+  .display{min-height:88px;padding:9px 11px 7px;border-radius:14px;margin-bottom:8px}
+  .expression{min-height:24px;font-size:clamp(15px,4.4vw,20px)}
+  .result-line{margin-top:3px}.result-line output{font-size:clamp(25px,7vw,34px);letter-spacing:-1px}
+  .display-tools{margin-top:3px;min-height:15px}.mini-btn{font-size:9px;padding:2px 0}
+  .display-tools span{font-size:8px}
+  .memory-row{gap:5px;margin-bottom:7px}
+  .memory-btn{height:27px;border-radius:8px;font-size:9px}
+  .scientific-keys{gap:5px;margin-bottom:6px}
+  .key.function{height:34px;border-radius:9px;font-size:11px}
+  .keypad{gap:5px}
+  .key{height:clamp(39px,6.4vh,49px);min-height:38px;border-radius:11px;font-size:19px;box-shadow:0 2px 0 color-mix(in srgb,var(--key) 72%,black),0 3px 7px rgba(0,0,0,.07)}
+  .key.utility{font-size:13px}.key.operator{font-size:21px}.key.equals{font-size:24px}
+  .keyboard-hint{font-size:8px;margin:7px 0 0}
+  .suite-section{margin-top:20px}
+}
+@media (max-width: 600px) and (max-height: 740px) {
+  .app-shell{padding-top:4px}
+  .topbar{margin-bottom:5px;min-height:35px}
+  .brand-mark{width:30px;height:30px}
+  .icon-btn{width:31px;height:31px}
+  .calculator-card{padding:8px}
+  .mode-row{margin-bottom:5px}
+  .display{min-height:76px;padding:7px 9px 5px;margin-bottom:6px}
+  .expression{min-height:20px;font-size:14px}
+  .result-line output{font-size:25px}
+  .memory-row{margin-bottom:5px}.memory-btn{height:24px}
+  .scientific-keys{gap:4px;margin-bottom:5px}
+  .key.function{height:30px;font-size:10px}
+  .keypad{gap:4px}
+  .key{height:clamp(35px,6vh,43px);min-height:35px;border-radius:9px;font-size:17px}
+  .keyboard-hint{margin-top:5px}
+}
+@media (max-width: 360px) {
+  .brand small{display:none}
+  .top-actions{gap:4px}
+  .icon-btn{width:29px;height:29px}
+  .lang-btn{min-width:34px}
+  .offline-status{display:none}
+  .mode-tools{gap:0}
+}
