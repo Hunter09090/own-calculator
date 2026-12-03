@@ -92,7 +92,7 @@ function translateShell(){
   document.querySelector(".offline-status").lastChild.textContent=bn?" অফলাইনে ব্যবহারযোগ্য":" Offline ready";
   document.querySelector(".result-label").textContent=bn?"ফলাফল":"RESULT";
   $("copyBtn").textContent=bn?"ফলাফল কপি":"Copy result";
-  $(".keyboard-hint").textContent=bn?"টিপস: কিবোর্ড দিয়েও হিসাব করতে পারবেন।":"Tip: You can also type using your keyboard.";
+  $("keyboardHint").textContent=bn?"টিপস: কিবোর্ড দিয়েও হিসাব করতে পারবেন।":"Tip: You can also type using your keyboard.";
   document.querySelector(".app-footer span:last-child").textContent=bn?"হিসাব এই ডিভাইসেই থাকে":"Calculations stay on this device";
   document.querySelector(".drawer-header .eyebrow").textContent=bn?"আপনার হিসাবের জায়গা":"YOUR WORKSPACE";
   document.querySelector(".drawer-header h2").textContent=bn?"হিসাবের ইতিহাস":"History";
