@@ -1,4 +1,4 @@
-const CACHE_NAME = "own-calculator-v4";
+const CACHE_NAME = "own-calculator-v5";
 const APP_SHELL = [
   "./",
   "./index.html",
