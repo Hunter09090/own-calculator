@@ -17,6 +17,7 @@
     <header class="topbar">
       <a class="brand" href="./" aria-label="Own Calculator home"><span class="brand-mark">∑</span><span><strong>Own Calculator</strong><small>Your numbers. Your device.</small></span></a>
       <div class="top-actions">
+        <button class="icon-btn lang-btn" id="langBtn" aria-label="Change language" title="Language">বাংলা</button>
         <button class="icon-btn" id="historyBtn" aria-label="Calculation history" title="History">↺</button>
         <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle theme">☼</button>
         <button class="icon-btn install-btn" id="installBtn" hidden aria-label="Install app" title="Install app">↓</button>
@@ -29,7 +30,7 @@
           <button class="mode-btn active" data-mode="basic" aria-pressed="true">Basic</button>
           <button class="mode-btn" data-mode="scientific" aria-pressed="false">Scientific</button>
         </div>
-        <span class="offline-status"><i></i> Offline ready</span>
+        <div class="mode-tools"><button class="angle-btn" id="angleBtn" type="button" aria-label="Angle mode">DEG</button><span class="offline-status"><i></i> Offline ready</span></div>
       </div>
 
       <div class="display" aria-live="polite">
@@ -82,6 +83,11 @@
       <p class="keyboard-hint">Tip: You can also type using your keyboard.</p>
     </section>
 
+    <section class="suite-section" aria-labelledby="suiteTitle">
+      <div class="suite-heading"><div><span class="eyebrow">MORE THAN A CALCULATOR</span><h2 id="suiteTitle">All Calculators <span>সব ক্যালকুলেটর</span></h2><p id="suiteIntro">Useful everyday tools, in one private workspace.</p></div><span class="suite-count">08 TOOLS</span></div>
+      <div class="tool-grid" id="toolGrid"></div>
+    </section>
+
     <footer class="app-footer"><span>OWN CALCULATOR</span><span>Calculations stay on this device</span></footer>
   </main>
 
@@ -92,7 +98,14 @@
     <div class="history-list" id="historyList"><div class="empty-history">Your calculations will appear here.</div></div>
     <p class="privacy-note">Stored locally on this device. Clearing browser/app data may remove this history.</p>
   </aside>
+  <div class="tool-modal-backdrop" id="toolBackdrop" hidden></div>
+  <section class="tool-modal" id="toolModal" role="dialog" aria-modal="true" aria-labelledby="toolModalTitle" hidden>
+    <div class="tool-modal-head"><div><span class="eyebrow" id="toolModalEyebrow">QUICK TOOL</span><h2 id="toolModalTitle">Calculator</h2></div><button class="icon-btn" id="closeTool" aria-label="Close">×</button></div>
+    <form id="toolForm" class="tool-form"></form>
+    <div class="tool-result" id="toolResult" aria-live="polite"><span>RESULT</span><strong>Enter values to calculate</strong></div>
+  </section>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./js/suite.js"></script>
 </body>
 </html>
