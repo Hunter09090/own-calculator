@@ -13,6 +13,7 @@ on:
       - "icons/**"
       - "package.json"
       - "capacitor.config.json"
+      - "android-template/**"
       - ".github/workflows/android-apk.yml"
 
 permissions:
@@ -44,6 +45,11 @@ jobs:
 
       - name: Generate Android project
         run: npx cap add android
+
+      - name: Enable immersive fullscreen
+        run: |
+          mkdir -p android/app/src/main/java/com/owncalculator/app
+          cp android-template/app/src/main/java/com/owncalculator/app/MainActivity.java android/app/src/main/java/com/owncalculator/app/MainActivity.java
 
       - name: Sync Capacitor
         run: npx cap sync android
