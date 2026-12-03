@@ -84,7 +84,7 @@
     </section>
 
     <section class="suite-section" aria-labelledby="suiteTitle">
-      <div class="suite-heading"><div><span class="eyebrow">MORE THAN A CALCULATOR</span><h2 id="suiteTitle">All Calculators <span>সব ক্যালকুলেটর</span></h2><p id="suiteIntro">Useful everyday tools, in one private workspace.</p></div><span class="suite-count">08 TOOLS</span></div>
+      <div class="suite-heading"><div><span class="eyebrow">MORE THAN A CALCULATOR</span><h2 id="suiteTitle">All Calculators <span>সব ক্যালকুলেটর</span></h2><p id="suiteIntro">Useful everyday tools, in one private workspace.</p></div><span class="suite-count" id="suiteCount">14 TOOLS</span></div>
       <div class="tool-grid" id="toolGrid"></div>
     </section>
 
@@ -94,7 +94,8 @@
   <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
   <aside class="history-drawer" id="historyDrawer" aria-label="Calculation history" aria-hidden="true">
     <div class="drawer-header"><div><span class="eyebrow">YOUR WORKSPACE</span><h2>History</h2></div><button class="icon-btn" id="closeHistory" aria-label="Close history">×</button></div>
-    <div class="history-toolbar"><span id="historyCount">0 calculations</span><button class="text-btn danger" id="clearHistory">Clear all</button></div>
+    <div class="history-toolbar"><span id="historyCount">0 calculations</span><div class="history-actions"><button class="text-btn" id="exportHistory">Export</button><button class="text-btn danger" id="clearHistory">Clear all</button></div></div>
+    <input class="history-search" id="historySearch" type="search" placeholder="Search calculations" aria-label="Search calculations">
     <div class="history-list" id="historyList"><div class="empty-history">Your calculations will appear here.</div></div>
     <p class="privacy-note">Stored locally on this device. Clearing browser/app data may remove this history.</p>
   </aside>
