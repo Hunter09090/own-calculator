@@ -1,9 +1,10 @@
-const CACHE_NAME = "own-calculator-v2";
+const CACHE_NAME = "own-calculator-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./css/style.css",
   "./js/app.js",
+  "./js/suite.js",
   "./manifest.webmanifest",
   "./icons/icon.svg",
   "./icons/icon-192.png"
