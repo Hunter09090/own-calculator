@@ -124,7 +124,7 @@ function evaluate(input) {
   function power() { let v=postfix(); if(eat("^")) v=Math.pow(v,unary()); return v; }
   function unary() { if(eat("+")) return unary(); if(eat("-")) return -unary(); return power(); }
   function multiplicative() { let v=unary(); while(peek() && ["*","/"].includes(peek().value)){const op=t[p++].value;const r=unary();if(op==="/"&&r===0)throw new Error("Cannot divide by zero");v=op==="*"?v*r:v/r;}return v; }
-  function additive() { let v=multiplicative(); while(peek()&&["+","-"].includes(peek().value)){const op=t[p++].value;const r=multiplicative();v=op==="+"?v+r:v-r;}return v; }
+  function additive() { let v=multiplicative(); while(peek()&&["+","-"].includes(peek().value)){const op=t[p++].value;const r=multiplicative();const percent=t[p-1]?.value==="%";const adjusted=percent?v*r:r;v=op==="+"?v+adjusted:v-adjusted;}return v; }
   if(!t.length) return 0;
   const value=additive();
   if(p!==t.length) throw new Error("Check your expression");
